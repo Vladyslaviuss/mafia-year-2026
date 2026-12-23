@@ -274,3 +274,15 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .kills small{font-size:min(3.4cqw,1.95cqh);color:var(--mut)}
 .lh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2cqw}
 .night .lh .box{padding:.9cqh 1cqw;justify-items:center;gap:.2cqh}.lh .box span{white-space:nowrap}
+.tubes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:5cqw}
+.tubes>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:.9cqh;min-height:0}
+.tubes b{font-size:min(4.2cqw,2.5cqh);line-height:1.15}
+.tubes strong{font:900 min(11cqw,6.4cqh)/1 Rounded,sans-serif;color:var(--hi)}
+.tube{grid-column:1/-1;align-self:stretch;position:relative;border-radius:4.5cqw;background:var(--soft);overflow:hidden;text-align:center;font-size:min(3.9cqw,2.3cqh);font-weight:650}
+.tube>span{position:absolute;inset:1.3cqh 6px auto}
+.tube i{position:absolute;inset:auto 0 0;background:var(--hi);color:#0c0d0d;font-style:normal;transform-origin:bottom;animation:tall .9s cubic-bezier(.2,.8,.2,1) backwards}
+.tube i span{position:absolute;inset:auto 6px 1.3cqh}
+.tube u{position:absolute;left:0;right:0;height:0;border-top:3px dashed var(--fg);transform:translateY(50%)}
+.tubes small{grid-column:1/-1;text-align:center;white-space:nowrap;letter-spacing:-.01em;font-size:min(3.35cqw,2.1cqh);color:var(--mut);min-height:1.3em}
+@keyframes tall{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){.tube i{animation:none}}
