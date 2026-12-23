@@ -43,13 +43,13 @@ const scenes = {
     return { s, cam, fit: a => { const d = Math.max(11.5, 11.4 / a); cam.position.set(0, d * .42, d); cam.lookAt(0, top * .42, 0); }, off: () => e.dispose(), tick(t) {
       it.forEach(({ m, r, i, o }) => { const k = ease((t - .15 - o * 1.7) / .5), y = i * th + th / 2; O.position.set((r - 1.5) * 1.28 * k, y + (1 - k) * 5, (1 - k) * -2); O.rotation.set((1 - k) * 2, (((i * 7919 + r * 31) % 101) / 101 - .5) * .13 + (1 - k) * 4, 0); O.scale.set(k ? 1 : .001, th * .86, 1); m.setMatrixAt(i, (O.updateMatrix(), O.matrix)); m.instanceMatrix.needsUpdate = true; }); }, done: 2.7, tot };
   },
-  table({ wr, best, worst, labels }) {
+  table({ wr, best, worst, labels, hi }) {
     const s = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60), g = new T.Group(); s.add(g);
     s.add(new T.HemisphereLight(0xffffff, 0x00463d, 2.1)); const l = new T.DirectionalLight(0xffffff, 2.6); l.position.set(-3, 8, 5); s.add(l);
     const tb = new T.Mesh(new T.CylinderGeometry(1.75, 1.6, .22, 64), new T.MeshStandardMaterial({ color: BK, roughness: .5 })); g.add(tb);
     const hat = new T.Group(), hm = new T.MeshStandardMaterial({ color: WH, roughness: .5 }), brim = new T.Mesh(new T.CylinderGeometry(.72, .72, .06, 40), hm), crown = new T.Mesh(new T.CylinderGeometry(.4, .46, .5, 40), hm), band = new T.Mesh(new T.CylinderGeometry(.47, .48, .13, 40), new T.MeshStandardMaterial({ color: OR })); crown.position.y = .27; band.position.y = .1; hat.add(brim, crown, band); hat.position.y = .15; g.add(hat);
-    const bars = wr.map((v, i) => { const h = v == null ? .06 : .25 + v / 100 * 1.9, m = new T.Mesh(new T.CylinderGeometry(.27, .27, 1, 28).translate(0, .5, 0), new T.MeshStandardMaterial({ color: i + 1 === best ? OR : i + 1 === worst ? BK : v == null ? 0x2b9486 : WH, roughness: .45 })), a = (i + .5) / 10 * 6.2832 + Math.PI / 2; m.position.set(Math.cos(a) * 2.3, -.1, Math.sin(a) * 2.3); m.userData.h = h; g.add(m); return m; }), v3 = new T.Vector3();
-    return { s, cam, fit: a => { const d = Math.max(11.2, 10.4 / a); cam.position.set(0, d * .8, d * .62); cam.lookAt(0, .2, 0); }, tick(t) {
+    const bars = wr.map((v, i) => { const h = v == null ? .06 : .25 + v / 100 * 1.9, m = new T.Mesh(new T.CylinderGeometry(.27, .27, 1, 28).translate(0, .5, 0), new T.MeshStandardMaterial({ color: i + 1 === best ? (hi || OR) : i + 1 === worst ? BK : v == null ? GR : WH, roughness: .45 })), a = (i + .5) / 10 * 6.2832 + Math.PI / 2; m.position.set(Math.cos(a) * 2.3, -.1, Math.sin(a) * 2.3); m.userData.h = h; g.add(m); return m; }), v3 = new T.Vector3();
+    return { s, cam, fit: a => { const d = Math.max(11.2, 12.6 / a); cam.position.set(0, d * .8, d * .62); cam.lookAt(0, .2, 0); }, tick(t) {
       g.rotation.y = 2.4 * (1 - ease(t / 1.8)) + Math.sin(t * .35) * .1; hat.rotation.y = t * .5; hat.position.y = .15 + 2 * (1 - back((t - .3) / .9));
       bars.forEach((m, i) => { m.scale.y = Math.max(.01, m.userData.h * back((t - .5 - i * .07) / .7)); v3.set(m.position.x, m.position.y + m.scale.y + .27, m.position.z).applyMatrix4(g.matrixWorld).project(cam); const e = labels[i]; e.style.left = (v3.x + 1) * 50 + '%'; e.style.top = (1 - v3.y) * 50 + '%'; e.style.zIndex = Math.round((1 - v3.z) * 1e4); }); } };
   }
