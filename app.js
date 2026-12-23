@@ -70,6 +70,7 @@ const big = (v, u = '') => `<div class="big">${num(v)}${u ? `<small>${u}</small>
 const person = (id, sub, val) => `<div class="row">${av(id)}<b>${esc(nick(id))}<small>${sub}</small></b><strong>${val}</strong></div>`;
 const cols = (a, h) => `<div class="cols"${h ? ` style="--h:${h}"` : ''}>${a.map(c => `<div class="${c.hi ? 'hi' : ''}"><span>${c.v ?? ''}</span><i style="height:${c.h}%"></i><span>${c.l}</span></div>`).join('')}</div>`;
 const box = (k, v, sub = '', r = '') => `<div class="box ${r}"><span>${k}</span><strong>${v}</strong>${sub ? `<span>${sub}</span>` : ''}</div>`;
+const tip = (label, text) => `<button type="button" class="tip" data-tip="${esc(text)}">${label}</button>`; // подпись с пояснением по нажатию
 const pc = a => a[0] ? Math.round(100 * a[1] / a[0]) : 0;
 function rowsOf(s) { const n = s.length, k = n > 130 ? 4 : n > 70 ? 3 : n > 28 ? 2 : 1, per = Math.ceil(n / k), out = []; for (let i = 0; i < n; i += per) out.push(s.slice(i, i + per)); return [out, Math.max(per, 14)]; }
 const barH = g => 13 + Math.min(1.2, Math.max(0, g[3])) * 22;
@@ -84,6 +85,7 @@ const ringPos = i => { const a = (i + .5) / 10 * 2 * Math.PI + Math.PI / 2; retu
 /* ---------- карточки игрока ---------- */
 function cards(id, mode, all) {
   const d = all[mode], fun = mode === 'fun', A = I.avg[mode], out = [], add = (th, html, cls = '') => out.push({ th, html, cls });
+  const src = fun ? t('Считаем все фанки обоих клубов за год.', 'Рахуємо всі фанки обох клубів за рік.') : t('Считаем все марафоны года.', 'Рахуємо всі марафони року.');
   const R = ROLE(), dayName = fun ? 'eve' : 'mar', enough = d.n >= 10;
   add('a', `<div class="scene" data-s="cover"><div class="fb">${av(id, 1)}</div></div><div class="nick">${esc(nick(id))}</div><p>${fun ? t('Клубные вечера 2026', 'Клубні вечори 2026') : t('Марафоны 2026', 'Марафони 2026')}<br><b>${q(d.n, 'game')}, ${q(d.ev, dayName)}</b></p>`, 'cover');
 
@@ -102,7 +104,7 @@ function cards(id, mode, all) {
     add('e', `<h2>${t('Что сдала колода', 'Що здала колода')}</h2><p>${t(`Чёрных карт: <b>${d.black[0]}</b>, по теории должно быть около ${ex}. `, `Чорних карт: <b>${d.black[0]}</b>, за теорією має бути близько ${ex}. `)}${Math.abs(df) < Math.max(2, d.n * .03) ? t('Колода честная.', 'Колода чесна.') : df > 0 ? t('Ночь тебя любит.', 'Ніч тебе любить.') : t('Город держит тебя при себе.', 'Місто тримає тебе при собі.')}</p>
       <div class="scene" data-s="deal"></div><div class="piles">${[1, 2, 3, 4].map(r => `<div><strong>${d.roles[r][0]}</strong><span>${R[r]}</span><small>${t('теория', 'теорія')} ${Math.round(d.n * [0, .6, .1, .2, .1][r])}</small></div>`).join('')}</div>`); }
 
-  add('a', `<h2>${t('Победы по ролям', 'Перемоги за ролями')}</h2><div class="duo">${[1, 2, 3, 4].map(r => { const v = d.roles[r]; return v[0] ? box(R[r], pc(v) + '%', `${q(v[0], 'game')}<br>${t('в среднем', 'у середньому')} ${A.role[r][0]}%`, v[0] >= 4 && pc(v) > A.role[r][0] ? 'r' : '') : box(R[r], '–', t('ни разу за год', 'жодного разу за рік')); }).join('')}</div>
+  add('a', `<h2>${t('Победы по ролям', 'Перемоги за ролями')}</h2><div class="duo">${[1, 2, 3, 4].map(r => { const v = d.roles[r]; return v[0] ? box(R[r], pc(v) + '%', `${q(v[0], 'game')}<br>${tip(`${t('в среднем', 'у середньому')} ${A.role[r][0]}%`, `${R[r]}: ${t('так часто на этой роли побеждают все игроки вместе. Если у тебя больше, ты играешь её лучше среднего.', 'так часто на цій ролі перемагають усі гравці разом. Якщо в тебе більше, ти граєш її краще за середнє.')} ${src}`)}`, v[0] >= 4 && pc(v) > A.role[r][0] ? 'r' : '') : box(R[r], '–', t('ни разу за год', 'жодного разу за рік')); }).join('')}</div>
     <div class="rows push">${[[t('За красных', 'За червоних'), d.red], [t('За чёрных', 'За чорних'), d.black]].filter(x => x[1][0]).map(([l, v]) => `<div><div class="row" style="grid-template-columns:1fr auto"><b>${l}</b><strong>${pc(v)}%</strong></div><div class="meter"><i style="width:${pc(v)}%"></i></div></div>`).join('')}</div>`);
 
   { const o = d.order.filter(x => x[1] >= (fun ? 4 : 2)); if (o.length >= 3) { const b = o.reduce((m, x) => pc(x.slice(1)) > pc(m.slice(1)) ? x : m), w = o.reduce((m, x) => pc(x.slice(1)) < pc(m.slice(1)) ? x : m);
@@ -123,17 +125,17 @@ function cards(id, mode, all) {
 
   const where = x => (x.t ? esc(x.t) + ', ' : '') + day(x.date), res = x => x.w === 1 ? t('победа', 'перемога') : x.w === 2 ? t('ничья', 'нічия') : t('поражение', 'поразка');
   if (d.dop.top.length) { const x = d.dop.top[0], rk = d.rk.dop;
-    add('e', `<h2>${t('Допы', 'Допи')}</h2>${big('+' + num(x.d))}<p>${t('Самый высокий доп года', 'Найвищий доп року')}: ${where(x)}, <b>${ONROLE()[x.r]}</b>, ${t('место', 'місце')} ${x.s}, ${res(x)}.</p><div class="duo push">${box(t('Средний доп', 'Середній доп'), num(d.dop.avg), rk ? t(`${rk[0]} место из ${rk[1]}`, `${rk[0]} місце з ${rk[1]}`) : t('в среднем у всех ', 'у середньому в усіх ') + num(A.dop))}${box(t('Игр с плюсом', 'Ігор із плюсом'), d.dop.plus, t('из ', 'з ') + d.n)}${d.dop.red !== null ? box(t('За красных', 'За червоних'), num(d.dop.red)) : ''}${d.dop.black !== null ? box(t('За чёрных', 'За чорних'), num(d.dop.black)) : ''}</div>`); }
+    add('e', `<h2>${t('Допы', 'Допи')}</h2>${big('+' + num(x.d))}<p>${t('Самый высокий доп года', 'Найвищий доп року')}: ${where(x)}, <b>${ONROLE()[x.r]}</b>, ${t('место', 'місце')} ${x.s}, ${res(x)}.</p><div class="duo push">${box(t('Средний доп', 'Середній доп'), num(d.dop.avg), rk ? t(`${rk[0]} место из ${rk[1]}`, `${rk[0]} місце з ${rk[1]}`) : tip(t('в среднем у всех ', 'у середньому в усіх ') + num(A.dop), t('Средний доп за одну игру у всех игроков вместе. ', 'Середній доп за одну гру в усіх гравців разом. ') + src))}${box(t('Игр с плюсом', 'Ігор із плюсом'), d.dop.plus, t('из ', 'з ') + d.n)}${d.dop.red !== null ? box(t('За красных', 'За червоних'), num(d.dop.red)) : ''}${d.dop.black !== null ? box(t('За чёрных', 'За чорних'), num(d.dop.black)) : ''}</div>`); }
 
   if (d.dop.lostTop) { const x = d.dop.lostTop;
     add('c', `<h2>${t('Проиграно красиво', 'Програно красиво')}</h2>${big('+' + num(x.d))}<p>${where(x)}, <b>${ONROLE()[x.r]}</b>. ${t('Стол проигран, но доп как у победителя.', 'Стіл програно, але доп як у переможця.')}</p><p class="push">${t(`Всего за проигранные игры набралось <b>${num(d.dop.lost)}</b> допа. Обидно, зато честно.`, `Усього за програні ігри назбиралося <b>${num(d.dop.lost)}</b> допу. Прикро, зате чесно.`)}</p>`); }
 
   if (d.pu.red >= 8) { const u = d.pu, p = Math.round(100 * u.n / u.red);
-    add('d', `<h2>${t('Первая ночь', 'Перша ніч')}</h2>${big(u.n)}<p>${pl(u.n, W.time())} ${t('мафия убивала тебя первой ночью', 'мафія вбивала тебе першої ночі')}. ${t(`Это ${p}% твоих красных игр, в среднем у всех ${u.avg}%.`, `Це ${p}% твоїх червоних ігор, у середньому в усіх ${u.avg}%.`)}</p>${u.town[1] ? `${dots(u.town[1], u.town[0], 60, 1)}<p>${t(`Когда ты ПУ, город в итоге побеждает в <b>${u.town[0]} из ${u.town[1]}</b> игр, это <b>${pc([u.town[1], u.town[0]])}%</b>. В среднем ${u.townAvg}%.`, `Коли ти ПУ, місто зрештою перемагає в <b>${u.town[0]} з ${u.town[1]}</b> ігор, це <b>${pc([u.town[1], u.town[0]])}%</b>. У середньому ${u.townAvg}%.`)}</p>` : ''}
+    add('d', `<h2>${t('Первая ночь', 'Перша ніч')}</h2>${big(u.n)}<p>${pl(u.n, W.time())} ${t('мафия убивала тебя первой ночью', 'мафія вбивала тебе першої ночі')}. ${t(`Это ${p}% твоих красных игр.`, `Це ${p}% твоїх червоних ігор.`)}</p>${u.town[1] ? `${dots(u.town[1], u.town[0], 60, 1)}<p>${t(`Когда ты ПУ, город в итоге побеждает в <b>${u.town[0]} из ${u.town[1]}</b> игр, это <b>${pc([u.town[1], u.town[0]])}%</b>. ${tip(`В среднем ${u.townAvg}%`, 'Так часто город побеждает, когда первой ночью убили красного, по играм всех игроков. ' + src)}.`, `Коли ти ПУ, місто зрештою перемагає в <b>${u.town[0]} з ${u.town[1]}</b> ігор, це <b>${pc([u.town[1], u.town[0]])}%</b>. ${tip(`У середньому ${u.townAvg}%`, 'Так часто місто перемагає, коли першої ночі вбили червоного, за іграми всіх гравців. ' + src)}.`)}</p>` : ''}
       <div class="rows push">${u.killer ? `<h3>${t('Твой личный киллер: дон, при котором ты ПУ чаще всего', 'Твій особистий кілер: дон, за якого ти ПУ найчастіше')}</h3>` + person(u.killer.id, t('на доне', 'на доні'), '×' + u.killer.n) : ''}</div><div class="duo ${u.bm[1] + u.bm[2] && u.self ? 'trio' : ''}">${u.bm[1] + u.bm[2] ? box(t('ЛХ: два чёрных', 'КХ: двоє чорних'), u.bm[1]) + box(t('ЛХ: все три', 'КХ: усі троє'), u.bm[2]) : ''}${u.self ? box(t('Самострелы', 'Самостріли'), u.self) : ''}</div>`, 'night'); }
 
   if (d.don.k >= 4) { const x = d.don, p = Math.round(100 * x.hit / x.k);
-    add('b', `<h2>${t('Охота на шерифа', 'Полювання на шерифа')}</h2><div class="big">${x.hit}<small>${t('из', 'з')} ${x.k}</small></div><p>${t(`Только игры, где ты <b>именно дон</b>: их ${x.k}. В ${x.hit} из них твоя команда убила шерифа в первую ночь. Это <b>${p}%</b>, в среднем у донов ${x.avg}%.`, `Лише ігри, де ти <b>саме дон</b>: їх ${x.k}. У ${x.hit} з них твоя команда вбила шерифа першої ночі. Це <b>${p}%</b>, у середньому в донів ${x.avg}%.`)}</p>${dots(x.k, x.hit)}${x.vict ? `<div class="rows push"><h3>${t('Кого твой дон убивал первым чаще всего', 'Кого твій дон убивав першим найчастіше')}</h3>${person(x.vict.id, t('первая ночь', 'перша ніч'), '×' + x.vict.n)}</div>` : ''}`); }
+    add('b', `<h2>${t('Охота на шерифа', 'Полювання на шерифа')}</h2><div class="big">${x.hit}<small>${t('из', 'з')} ${x.k}</small></div><p>${t(`Только игры, где ты <b>именно дон</b>: их ${x.k}. В ${x.hit} из них твоя команда убила шерифа в первую ночь. Это <b>${p}%</b>, ${tip(`в среднем у донов ${x.avg}%`, 'Так часто шерифа убивают в первую ночь у всех донов вместе. ' + src)}.`, `Лише ігри, де ти <b>саме дон</b>: їх ${x.k}. У ${x.hit} з них твоя команда вбила шерифа першої ночі. Це <b>${p}%</b>, ${tip(`у середньому в донів ${x.avg}%`, 'Так часто шерифа вбивають першої ночі в усіх донів разом. ' + src)}.`)}</p>${dots(x.k, x.hit)}${x.vict ? `<div class="rows push"><h3>${t('Кого твой дон убивал первым чаще всего', 'Кого твій дон убивав першим найчастіше')}</h3>${person(x.vict.id, t('первая ночь', 'перша ніч'), '×' + x.vict.n)}</div>` : ''}`); }
 
   if (enough && d.shk.black[0] + d.shk.red[0]) { const k = d.shk, L = [[t('Все игры за чёрных', 'Усі ігри за чорних'), d.black], [t('За чёрных, шериф убит первым', 'За чорних, шерифа вбито першим'), k.black], [t('Все игры за красных', 'Усі ігри за червоних'), d.red], [t('За красных, шериф убит первым', 'За червоних, шерифа вбито першим'), k.red]], g = A.shk;
     add('c', `<h2>${t('Если шерифа убили в первую ночь', 'Якщо шерифа вбили першої ночі')}</h2><p>${t('Твой процент побед: общий и в играх, где шериф погиб первым.', 'Твій відсоток перемог: загальний і в іграх, де шериф загинув першим.')}</p><div class="rows push">${L.map(([l, v]) => `<div><div class="row" style="grid-template-columns:1fr auto"><b>${l}<small>${v[0] ? `${v[1]} ${t('из', 'з')} ${v[0]}` : t('таких игр не было', 'таких ігор не було')}</small></b><strong>${v[0] ? pc(v) + '%' : '–'}</strong></div><div class="meter"><i style="width:${pc(v)}%"></i></div></div>`).join('')}</div><p class="push">${t(`В среднем: чёрные побеждают в ${g[0][0]}% игр, а без шерифа с первой ночи в ${g[1][0]}%.`, `У середньому: чорні перемагають у ${g[0][0]}% ігор, а без шерифа з першої ночі в ${g[1][0]}%.`)}</p>`); }
@@ -311,7 +313,14 @@ function show(i, rev) {
   animate();
   history.replaceState(null, '', `#/${D.id}/${D.mode}${i ? '/' + (i + 1) : ''}`);
 }
+function closeTip() { const b = deck.querySelector('.tipbox'); if (b) b.remove(); return !!b; }
+function openTip(el) {
+  const card = deck.querySelector('.card'), c = card.getBoundingClientRect(), r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'tipbox'; b.setAttribute('role', 'status'); b.textContent = el.dataset.tip; card.append(b);
+  const h = b.offsetHeight, w = b.offsetWidth, up = r.top - c.top - h - 10, down = r.bottom - c.top + 10;
+  b.style.top = (down + h < c.height - 10 ? down : Math.max(10, up)) + 'px'; b.style.left = Math.min(Math.max(12, r.left - c.left + r.width / 2 - w / 2), c.width - w - 12) + 'px';
+}
 deck.addEventListener('click', async e => {
+  const tp = e.target.closest('.tip'), was = deck.querySelector('.tipbox')?.textContent; if (closeTip() && (!tp || tp.dataset.tip === was)) return; if (tp) return openTip(tp); // первое нажатие мимо только закрывает подсказку
   const g = e.target.closest('[data-guess] button'); if (g) { toast(g.dataset.id === g.parentNode.dataset.guess ? t('Точно!', 'Точно!') : t('Мимо. Сейчас увидишь', 'Повз. Зараз побачиш')); return show(D.i + 1); }
   const f = e.target.closest('.flip'); if (f) return f.classList.toggle('open');
   const cl = e.target.closest('[data-club]')?.dataset.club; // та же карточка, другой клуб
@@ -321,7 +330,7 @@ deck.addEventListener('click', async e => {
   else if (a === 'link') copyLink();
   else if (a === 'img') openSheet();
 });
-addEventListener('keydown', e => { if (sheet) { if (e.key === 'Escape') closeSheet(); return; } if (deck.hidden) return; if (e.key === 'ArrowRight') show(D.i + 1); else if (e.key === 'ArrowLeft') show(D.i - 1, true); else if (e.key === 'Escape') location.hash = '#/'; });
+addEventListener('keydown', e => { if (sheet) { if (e.key === 'Escape') closeSheet(); return; } if (deck.hidden) return; if (e.key === 'Escape' && closeTip()) return; if (e.key === 'ArrowRight') show(D.i + 1); else if (e.key === 'ArrowLeft') show(D.i - 1, true); else if (e.key === 'Escape') location.hash = '#/'; });
 let sx = null; deck.addEventListener('touchstart', e => sx = [e.touches[0].clientX, e.touches[0].clientY], { passive: true });
 deck.addEventListener('touchend', e => { if (!sx) return; const x = e.changedTouches[0].clientX - sx[0], y = e.changedTouches[0].clientY - sx[1]; sx = null; if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.4) show(D.i + (x < 0 ? 1 : -1), x > 0); });
 

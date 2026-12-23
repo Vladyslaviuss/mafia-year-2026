@@ -261,3 +261,7 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .bingo small{display:block;margin-top:.5cqh;font:800 min(4cqw,2.3cqh)/1 Rounded,sans-serif;color:var(--hi)}
 .tools button{white-space:nowrap}@media(max-width:359px){.tools button{padding:0 6px;font-size:13px}.tools .share{padding:0 10px;gap:5px}}
 .oops{color:#b9c4c1;text-align:center}
+.tip{position:relative;z-index:3;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:.22em;white-space:nowrap}
+.tip::before{content:"";position:absolute;inset:-9px -8px}
+.tip::after{content:"?";display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-left:.35em;border-radius:50%;background:var(--soft);color:var(--fg);font:800 .78em/1 Rounded,sans-serif;vertical-align:.08em}
+.tipbox{position:absolute;z-index:6;width:min(76cqw,330px);padding:12px 14px;border-radius:14px;background:#fff;color:#0c0d0d;font-size:15px;line-height:1.38;font-weight:550;box-shadow:0 6px 24px #0006}
