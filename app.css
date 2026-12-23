@@ -170,7 +170,7 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .scene.live>.fb{display:none}
 .scene>.fb{height:100%;display:grid;place-items:center;padding:0 7cqw}
 .scene>.tag{display:none}
-.scene.live>.tag{display:block;position:absolute;translate:-50% -100%;text-align:center;font:900 min(5cqw,3cqh)/1 Rounded,sans-serif;pointer-events:none;text-shadow:0 0 6px #00806f,0 0 6px #00806f}
+.scene.live>.tag{display:block;position:absolute;translate:-50% -100%;text-align:center;font:900 min(5cqw,3cqh)/1 Rounded,sans-serif;pointer-events:none}
 .tag small{display:block;font:650 min(3.1cqw,1.9cqh)/1.1 Onest,sans-serif}
 .cover .av{border-radius:8%}
 .piles{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:1cqw}
