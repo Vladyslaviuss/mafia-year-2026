@@ -227,7 +227,7 @@ async function shareImage(id, mode, d) {
 }
 /* постер одной карточки: 1080x1350, как карточка PnL */
 const base = () => location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-const linkFor = () => { const last = D.i === D.list.length - 1; return `${base()}p/${D.id}/${D.mode}/?` + (D.i && !last ? D.i + 1 + '&' : '') + 'v2'; }; // v2: Telegram помнит превью по адресу, при смене вида превью число увеличить
+const linkFor = () => { const last = D.i === D.list.length - 1; return `${base()}p/${D.id}/${D.mode}/` + (D.i && !last ? `${D.i + 1}/` : '') + '?v2'; }; // у каждой карточки своя страница с превью (preview.py); v2: Telegram помнит превью по адресу, при смене вида превью число увеличить
 async function poster() {
   const { id, mode, all, list, i } = D, d = all[mode], cd = list[i]; if (cd.cls === 'final') return shareImage(id, mode, d);
   const el = document.createElement('div'); el.innerHTML = cd.html; const $1 = s => el.querySelector(s), tx = e => e ? e.innerText !== undefined && e.isConnected ? e.innerText : e.textContent.replace(/\s+/g, ' ').trim() : '';
