@@ -329,7 +329,7 @@ const SEATS = [4702, 4750, 4749, 3865, 3835, 4782, 4657, 4743, 4753, 4780]; // �
 function drawHome() {
   document.documentElement.lang = lang; const top = SEATS.map(i => N[i]).filter(Boolean);
   home.innerHTML = `<div class="langs"><button data-l="ru" aria-pressed="${lang === 'ru'}">Русский</button><button data-l="uk" aria-pressed="${lang === 'uk'}">Українська</button></div>
-    <div class="table"><div class="mid"><h1>${t('Год<br>за столом', 'Рік<br>за столом')}</h1><p>Primus<br>Mafia Club Odesa<br>2026</p></div>${top.map((p, i) => { const [x, y] = ringPos(i); return `<button class="seat" style="left:${x}%;top:${y}%" data-id="${p[0]}" title="${esc(p[1])}" aria-label="${esc(p[1])}">${av(p[0])}<b>${i + 1}</b></button>`; }).join('')}</div>
+    <div class="table"><div class="mid"><h1>${t('Год<br>за столом', 'Рік<br>за столом')}</h1><p>Primus Mafia Club<i></i>Mafia Club Odesa<br>2026</p></div>${top.map((p, i) => { const [x, y] = ringPos(i); return `<button class="seat" style="left:${x}%;top:${y}%" data-id="${p[0]}" title="${esc(p[1])}" aria-label="${esc(p[1])}">${av(p[0])}<b>${i + 1}</b></button>`; }).join('')}</div>
     <div class="find"><input id="q" type="search" placeholder="${t('Твой ник', 'Твій нік')}" aria-label="${t('Ник игрока', 'Нік гравця')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><div class="list" hidden></div></div>
     <footer><button class="allbtn" data-id="all">${t('Рекорды клубов', 'Рекорди клубів')}</button></footer>`;
   const inp = $('#q'), list = home.querySelector('.list'); let on = 0, r = [];

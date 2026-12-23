@@ -242,3 +242,4 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 @media(max-width:359px){.tools{gap:2px}.tools:has(.clubs) button{font-size:12.5px;padding:0 5px}.tools .clubs button:first-child{padding:0 7px}.tools .clubs button{min-width:38px}.clubs img{width:28px;height:28px}}
 .night{gap:1.7cqh}.night .big{font-size:min(24cqw,14cqh)}.night .box{padding:1.3cqh 3.4cqw}.night .box strong{font-size:min(8.6cqw,5cqh)}.night .rows{gap:1cqh}
 .ta span.av,.mar .tb span.av{background:#0c0d0d}
+.table .mid p i{display:block;width:44px;height:1px;margin:7px auto;background:#ffffff80}
