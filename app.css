@@ -256,7 +256,7 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .nears{justify-content:space-evenly;gap:1.4cqh}.nears h2{margin-bottom:auto}
 .nears.n4{padding-top:max(66px,11cqh);padding-bottom:max(12px,2cqh);gap:.8cqh}.n4 .near{--z:min(6.6cqw,3.3cqh);gap:.2cqh}.n4 .near h3{font-size:min(4.2cqw,2.25cqh)}.n4 .near small{display:inline;margin-left:1.6cqw;font-size:min(3.4cqw,1.85cqh)}.n4 .nb{padding-block:.35cqh}
 .nears.n1 .near,.nears.n2 .near{--z:min(12cqw,6.6cqh)}
-.recd{gap:1.9cqh}.recd .big{font-size:min(28cqw,16.5cqh)}.recd .rows{gap:1.2cqh}
+.recd{gap:1.5cqh}.recd .big{font-size:min(26cqw,13.4cqh)}.recd .rows{gap:1.2cqh}
 .nears.n1{justify-content:flex-start}.nears.n1 h2{margin:0}.nears.n1 .near{margin-block:auto;gap:1.2cqh}.nears.n1 .near h3{font-size:min(5.4cqw,3.2cqh);margin-bottom:1.4cqh}.nears.n1 .nb{padding-block:1cqh}
 .bingo small{display:block;margin-top:.5cqh;font:800 min(4cqw,2.3cqh)/1 Rounded,sans-serif;color:var(--hi)}
 .tools button{white-space:nowrap}@media(max-width:359px){.tools button{padding:0 6px;font-size:13px}.tools .share{padding:0 10px;gap:5px}}
@@ -286,3 +286,14 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .tubes small{grid-column:1/-1;text-align:center;white-space:nowrap;letter-spacing:-.01em;font-size:min(3.35cqw,2.1cqh);color:var(--mut);min-height:1.3em}
 @keyframes tall{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion:reduce){.tube i{animation:none}}
+.recs{display:grid;gap:.6cqh;margin-inline:-2cqw}
+.recs h3{padding:0 2cqw;font-size:min(4cqw,2.3cqh);font-weight:650;color:var(--mut)}
+.recs .row{position:relative;z-index:3;grid-template-columns:5cqw minmax(0,1fr) auto;gap:2.4cqw;min-height:max(38px,5.4cqh);padding:.3cqh 3cqw;border-radius:3.4cqw;text-align:left;box-shadow:inset 0 0 0 2px var(--soft)}
+.recs .row.on{background:var(--fg);color:#0c0d0d;box-shadow:none}.card.tb .recs .row.on{color:#fff}.mar .card.tb .recs .row.on{color:#0c0d0d}
+.recs .row small{display:none}
+.recs i{font:900 min(4cqw,2.3cqh)/1 Rounded,sans-serif;text-align:center}
+.recs b{font-size:min(4.1cqw,2.35cqh);line-height:1.15}
+.recs strong{font:900 min(5.2cqw,3cqh)/1 Rounded,sans-serif}
+.still>*{animation:none}
+.final .cta .go{display:grid;gap:.2cqh;min-height:max(54px,8cqh);justify-items:center;align-content:center}
+.go b{font-size:min(4.8cqw,2.9cqh);font-weight:800}.go small{font-size:min(3.6cqw,2.1cqh);font-weight:600}
