@@ -297,3 +297,4 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .still>*{animation:none}
 .final .cta .go{display:grid;gap:.2cqh;min-height:max(54px,8cqh);justify-items:center;align-content:center}
 .go b{font-size:min(4.8cqw,2.9cqh);font-weight:800}.go small{font-size:min(3.6cqw,2.1cqh);font-weight:600}
+.ten strong{text-align:right}.ten em{display:block;margin-top:.35cqh;font:700 min(3.7cqw,2.1cqh)/1 Onest,sans-serif;letter-spacing:0;color:var(--hi)}
