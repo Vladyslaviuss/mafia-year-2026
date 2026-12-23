@@ -227,7 +227,7 @@ async function shareImage(id, mode, d) {
 }
 /* постер одной карточки: 1080x1350, как карточка PnL */
 const base = () => location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-const linkFor = () => { const last = D.i === D.list.length - 1; return `${base()}p/${D.id}/${D.mode}/` + (D.i && !last ? '?' + (D.i + 1) : ''); };
+const linkFor = () => { const last = D.i === D.list.length - 1; return `${base()}p/${D.id}/${D.mode}/?` + (D.i && !last ? D.i + 1 + '&' : '') + 'v2'; }; // v2: Telegram помнит превью по адресу, при смене вида превью число увеличить
 async function poster() {
   const { id, mode, all, list, i } = D, d = all[mode], cd = list[i]; if (cd.cls === 'final') return shareImage(id, mode, d);
   const el = document.createElement('div'); el.innerHTML = cd.html; const $1 = s => el.querySelector(s), tx = e => e ? e.innerText !== undefined && e.isConnected ? e.innerText : e.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -293,9 +293,12 @@ async function openSheet() {
   closeSheet(); toast(t('Готовлю картинку', 'Готую картинку')); const my = D, at = D.i, b = await poster(); if (D !== my || D.i !== at || sheet) return; $('#toast').hidden = true;
   const file = new File([b], `mafia-2026-${D.id}-${D.mode}-${at + 1}.png`, { type: 'image/png' }), url = linkFor(), can = navigator.canShare && navigator.canShare({ files: [file] }), clip = !can && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write;
   const e = document.createElement('div'); e.className = 'sheet'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', t('Поделиться', 'Поділитися')); const u = URL.createObjectURL(b); sheet = { e, u };
-  e.innerHTML = `<div class="pic"><img src="${u}" alt="${t('Картинка для друзей', 'Картинка для друзів')}"></div><div class="acts">${can ? `<button class="main" data-s="go">${t('Отправить', 'Надіслати')}</button>` : clip ? `<button class="main" data-s="clip">${t('Скопировать картинку', 'Скопіювати картинку')}</button>` : ''}<button data-s="save">${t('Скачать', 'Завантажити')}</button><button data-s="link">${t('Скопировать ссылку', 'Скопіювати посилання')}</button><button data-s="x" style="grid-column:1/-1;background:none;min-height:38px">${t('Закрыть', 'Закрити')}</button></div>`;
+  e.innerHTML = `<div class="pic"><img src="${u}" alt="${t('Картинка для друзей', 'Картинка для друзів')}"></div><div class="acts"><button class="main" data-s="go">${t('Поделиться', 'Поділитися')}</button><button data-s="link">${t('Скопировать ссылку', 'Скопіювати посилання')}</button><button data-s="save">${t('Скачать картинку', 'Завантажити картинку')}</button>${can || clip ? `<button data-s="${can ? 'file' : 'clip'}">${can ? t('Отправить картинку', 'Надіслати картинку') : t('Скопировать картинку', 'Скопіювати картинку')}</button>` : ''}<button data-s="x"${can || clip ? '' : ' style="grid-column:1/-1"'}>${t('Закрыть', 'Закрити')}</button></div>`;
   e.onclick = async ev => { const s = ev.target.closest('[data-s]')?.dataset.s; if (s === 'x' || ev.target.className === 'pic') closeSheet(); else if (s === 'link') copyLink();
-    else if (s === 'go') { try { await navigator.share({ files: [file], text: url }); } catch (x) { if (x.name !== 'AbortError') toast(t('Не вышло отправить. Скачай картинку', 'Не вдалося надіслати. Завантаж картинку')); } }
+    else if (s === 'go') { // уходит ссылка: мессенджер сам показывает превью игрока; без системного меню (компьютер, браузер внутри Telegram) открываем отправку в Telegram
+      const tg = () => window.open('https://t.me/share/url?url=' + encodeURIComponent(url), '_blank', 'noopener');
+      if (!navigator.share || !matchMedia('(pointer:coarse)').matches) tg(); else try { await navigator.share({ url }); } catch (x) { if (x.name !== 'AbortError') tg(); } }
+    else if (s === 'file') { try { await navigator.share({ files: [file] }); } catch (x) { if (x.name !== 'AbortError') toast(t('Не вышло отправить. Скачай картинку', 'Не вдалося надіслати. Завантаж картинку')); } }
     else if (s === 'clip') { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); toast(t('Картинка скопирована', 'Картинку скопійовано')); } catch (x) { toast(t('Браузер не дал скопировать. Скачай картинку', 'Браузер не дав скопіювати. Завантаж картинку')); } }
     else if (s === 'save') { const l = document.createElement('a'); l.href = u; l.download = file.name; l.click(); } };
   document.body.append(e); e.querySelector('button').focus();
