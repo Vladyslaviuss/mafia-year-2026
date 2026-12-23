@@ -351,13 +351,22 @@ function drawPick(id, all) {
 pick.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) location.hash = g.dataset.go; });
 
 const cache = {};
-async function route() {
-  const [, id, mode, k] = location.hash.split('/'); let all = null;
-  if (id && (id === 'all' || N[id])) { try { all = cache[id] ||= await (await fetch(`d/${id}.json`)).json(); } catch (e) { toast(t('Данные не загрузились. Проверь интернет и обнови страницу', 'Дані не завантажилися. Перевір інтернет і онови сторінку')); } }
-  closeSheet(); const inDeck = all && all[mode]; home.hidden = !!all; pick.hidden = !all || !!inDeck; deck.hidden = !inDeck;
-  document.title = (all && id !== 'all' ? nick(id) + ': ' : '') + t('год за столом 2026', 'рік за столом 2026');
-  if (!inDeck && S3) S3.then(m => m?.unmount());
-  if (!all) return drawHome(); if (!inDeck) return drawPick(id, all);
-  D = { id, mode, all, list: id === 'all' ? clubCards(mode, all) : cards(id, mode, all), i: 0 }; show(Math.min(D.list.length, Math.max(1, +k || 1)) - 1);
+/* данные всегда сверяем с сервером: старый файл из кэша с новым кодом давал чёрный экран */
+const getJ = async (u, mode = 'no-cache') => { const r = await fetch(u, { cache: mode }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+function oops() { closeSheet(); home.hidden = deck.hidden = true; pick.hidden = false; pick.innerHTML = `<div class="who"><h2>${t('Не получилось загрузить', 'Не вдалося завантажити')}</h2></div><p class="oops">${t('Проверь интернет и обнови страницу.', 'Перевір інтернет і онови сторінку.')}</p><button class="allbtn" data-re>${t('Обновить', 'Оновити')}</button>`; }
+let turn = 0;
+async function route(again) {
+  const my = ++turn, [, id, mode, k] = location.hash.split('/'); let all = null;
+  try {
+    if (id && (id === 'all' || N[id])) { all = cache[id] || await getJ(`d/${id}.json`, again === true ? 'reload' : 'no-cache'); if (my !== turn) return; cache[id] = all; }
+    closeSheet(); const inDeck = all && all[mode];
+    document.title = (all && id !== 'all' ? nick(id) + ': ' : '') + t('год за столом 2026', 'рік за столом 2026');
+    if (!inDeck && S3) S3.then(m => m?.unmount());
+    const list = inDeck ? (id === 'all' ? clubCards(mode, all) : cards(id, mode, all)) : null;
+    home.hidden = !!all; pick.hidden = !all || !!inDeck; deck.hidden = !inDeck;
+    if (!all) return drawHome(); if (!inDeck) return drawPick(id, all);
+    D = { id, mode, all, list, i: 0 }; show(Math.min(list.length, Math.max(1, +k || 1)) - 1);
+  } catch (e) { console.error(e); if (my !== turn) return; delete cache[id]; if (again !== true) return route(true); oops(); }
 }
-fetch('d/index.json').then(r => r.json()).then(x => { I = x; x.players.forEach(p => N[p[0]] = p); addEventListener('hashchange', route); route(); }).catch(() => toast('Данные не загрузились. Обнови страницу'));
+pick.addEventListener('click', e => { if (e.target.closest('[data-re]')) location.reload(); });
+getJ('d/index.json').then(x => { I = x; x.players.forEach(p => N[p[0]] = p); addEventListener('hashchange', () => route()); return route(); }).catch(e => { console.error(e); oops(); });
