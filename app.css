@@ -240,7 +240,7 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .ten{grid-template-columns:minmax(0,1fr)}
 .clubs img{width:32px;height:32px}.tools .clubs button{padding:0 5px}.tools .clubs button:first-child{padding:0 10px}
 @media(max-width:359px){.tools{gap:2px}.tools:has(.clubs) button{font-size:12.5px;padding:0 5px}.tools .clubs button:first-child{padding:0 7px}.tools .clubs button{min-width:38px}.clubs img{width:28px;height:28px}}
-.night{gap:1.7cqh}.night .big{font-size:min(24cqw,14cqh)}.night .box{padding:1.3cqh 3.4cqw}.night .box strong{font-size:min(8.6cqw,5cqh)}.night .rows{gap:1cqh}
+.night{gap:1.4cqh}.night .big{font-size:min(23cqw,12.4cqh)}.night .box{padding:1.3cqh 3.4cqw}.night .box strong{font-size:min(8.6cqw,5cqh)}.night .rows{gap:1cqh}
 .ta span.av,.mar .tb span.av{background:#0c0d0d}
 .table .mid p i{display:block;width:44px;height:1px;margin:7px auto;background:#ffffff80}
 .near{--z:min(8.6cqw,4.7cqh);display:grid;gap:.5cqh;margin:0 -2cqw}
@@ -265,3 +265,12 @@ span.av{display:grid;place-items:center;color:#fff;font:800 1em/1 Rounded,sans-s
 .tip::before{content:"";position:absolute;inset:-9px -8px}
 .tip::after{content:"?";display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-left:.35em;border-radius:50%;background:var(--soft);color:var(--fg);font:800 .78em/1 Rounded,sans-serif;vertical-align:.08em}
 .tipbox{position:absolute;z-index:6;width:min(76cqw,330px);padding:12px 14px;border-radius:14px;background:#fff;color:#0c0d0d;font-size:15px;line-height:1.38;font-weight:550;box-shadow:0 6px 24px #0006}
+.night .cap{margin-bottom:.9cqh}
+.kills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;text-align:center}
+.kills div{display:grid;justify-items:center;gap:.25cqh}
+.kills .av{width:min(12.5cqw,7cqh);height:min(12.5cqw,7cqh);margin-bottom:.4cqh}
+.kills b{max-width:100%;font-size:min(3.9cqw,2.25cqh);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kills strong{font:900 min(5.6cqw,3.2cqh)/1 Rounded,sans-serif;color:var(--hi)}
+.kills small{font-size:min(3.4cqw,1.95cqh);color:var(--mut)}
+.lh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2cqw}
+.night .lh .box{padding:.9cqh 1cqw;justify-items:center;gap:.2cqh}.lh .box span{white-space:nowrap}
